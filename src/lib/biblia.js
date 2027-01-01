@@ -92,7 +92,13 @@ export const TRADUCOES = [
   { id: "nvi", sigla: "NVI", nome: "Nova Versão Internacional", idioma: "pt", url: BASE + "nvi.json", licenca: "Texto protegido (Biblica/Sociedade Bíblica Internacional). Confirmar permissão antes de lançar como app independente." },
   { id: "acf", sigla: "ACF", nome: "Almeida Corrigida Fiel", idioma: "pt", url: BASE + "acf.json", licenca: "Tradução tradicional de Almeida; conferir a edição/licença exata antes de lançar como app independente." },
   { id: "aa", sigla: "ARA", nome: "Almeida Revista e Atualizada", idioma: "pt", url: BASE + "aa.json", licenca: "Texto protegido (Sociedade Bíblica do Brasil). Confirmar permissão antes de lançar." },
+  // Inglês e espanhol: arquivos do próprio app (public/data), de domínio público, trazidos por código de arquivos abertos
+  // (nenhum versículo foi escrito por IA). Se um dia entrar outra tradução, basta acrescentar uma linha aqui.
+  { id: "kjv", sigla: "KJV", nome: "King James Version (1769)", idioma: "en", url: "/data/biblia-kjv.json", licenca: "Domínio público. Fonte: thiagobodruk/bible (json/en_kjv.json)." },
+  { id: "rvr1909", sigla: "RVR1909", nome: "Reina-Valera (1909)", idioma: "es", url: "/data/biblia-rvr1909.json", licenca: "Domínio público. Fonte: scrollmapper/bible_databases (SpaRV); 17 versículos vazios nessa fonte foram completados com a Reina-Valera 1865 (também domínio público); 2 Crônicas 33:25 está vazio em todas as fontes abertas e mostra um aviso, nunca texto inventado. Ortografia de 1909 (ex.: Jehová, fué)." },
 ];
+// A tradução que abre sozinha em cada idioma do app
+export const TRADUCAO_PADRAO = { pt: "nvi", en: "kjv", es: "rvr1909" };
 export const traducaoDe = (id) => TRADUCOES.find((t) => t.id === id) || TRADUCOES[0];
 
 const cache = new Map(); // id -> { dados, promessa, indice }
