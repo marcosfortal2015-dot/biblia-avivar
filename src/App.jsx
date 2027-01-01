@@ -709,7 +709,7 @@ async function prepararOffline() {
   if (!("caches" in window)) throw new Error("Este navegador não permite uso offline.");
   const cache = await caches.open(OFFLINE_CACHE);
   await loadStaticBible(); // baixa a Bíblia inteira (um único arquivo)
-  const urls = new Set(["/", "/index.html", "/manifest.json", "/logo-icone.png", "/icon-192.png", "/icon-512.png", BIBLIA_HERO_IMG, "/og-biblia-avivar.jpg", STATIC_BIBLE_URL]);
+  const urls = new Set(["/", "/index.html", "/manifest.json", "/logo-icone.png", "/icon-192.png", "/icon-512.png", BIBLIA_HERO_IMG, "/og-biblia-avivar.jpg", STATIC_BIBLE_URL, ...BIB.TRADUCOES.filter((x) => x.url.startsWith("/")).map((x) => x.url)]);
   try {
     performance.getEntriesByType("resource").forEach((r) => {
       if (r.name.startsWith(window.location.origin) || r.name.includes("fonts.googleapis.com") || r.name.includes("fonts.gstatic.com")) urls.add(r.name);
@@ -2654,6 +2654,11 @@ function BookView({ book, onBack, studies, saveStudy, adminMode, initialChapter,
   const [faixaAberta, setFaixaAberta] = useState(initialFaixa || null);
   const [tr, setTrEstado] = useState(() => { try { const x = localStorage.getItem("biblia:traducao"); return BIB.TRADUCOES.some((y) => y.id === x) ? x : "nvi"; } catch (e) { return "nvi"; } });
   const setTr = (id) => { setTrEstado(id); try { localStorage.setItem("biblia:traducao", id); } catch (e) { /* ok */ } };
+  // A Bíblia acompanha o idioma do app (PT → NVI, EN → King James, ES → Reina-Valera); depois dá para escolher outra no seletor.
+  const [idiomaApp] = useIdioma();
+  useEffect(() => {
+    if (BIB.traducaoDe(tr).idioma !== idiomaApp) setTr(BIB.TRADUCAO_PADRAO[idiomaApp] || "nvi");
+  }, [idiomaApp]);
   const [bookMode, setBookMode] = useState(false);
   const study = studies[book.abbr];
   useEffect(() => { if (aoLeitura) aoLeitura(tab === "ler" && chapter != null && !bookMode); }, [tab, chapter, bookMode]);
